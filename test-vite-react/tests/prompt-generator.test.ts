@@ -34,6 +34,17 @@ describe('PromptGenerator', () => {
 		}
 	];
 
+	test('the prompt describes the local dates used by the note picker', () => {
+		const note = {
+			...mockNotes[0],
+			createdTime: new Date(2024, 0, 15, 0, 1).getTime(),
+			modifiedTime: new Date(2024, 0, 15, 23, 59).getTime(),
+		};
+		const result = PromptGenerator.generateInsightPrompt([note], mockDateContext, { includeMetadata: true });
+		expect(result.content).toContain('Created: 2024-01-15');
+		expect(result.content).toContain('Modified: 2024-01-15');
+	});
+
 	describe('generateInsightPrompt', () => {
 		test('should generate a valid prompt with notes and date range', () => {
 			const result = PromptGenerator.generateInsightPrompt(mockNotes, mockDateContext);

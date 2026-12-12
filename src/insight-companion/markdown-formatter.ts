@@ -1,3 +1,4 @@
+import { localDate } from './local-days';
 import { SummaryResult } from './summary-generator';
 
 export interface FormattingConfig {
@@ -310,7 +311,7 @@ export class MarkdownFormatter {
 	private static formatDateForDisplay(dateString: string): string {
 		try {
 			// Handle different date formats
-			const date = new Date(dateString);
+			const date = localDate(dateString);
 			if (isNaN(date.getTime())) {
 				// If it's already in a readable format, return as-is
 				return dateString;
