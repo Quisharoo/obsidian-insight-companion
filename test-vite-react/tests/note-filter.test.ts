@@ -59,6 +59,25 @@ describe('NoteFilterService Tests', () => {
 		jest.clearAllMocks();
 	});
 
+	it('keeps the selected local day in the preview and summary across a clock change', async () => {
+		const range = { startDate: '2026-03-08', endDate: '2026-03-08' };
+		const files = [
+			new MockTFile('before.md', new Date(2026, 2, 7, 23, 59).getTime(), 0),
+			new MockTFile('first.md', new Date(2026, 2, 8).getTime(), 0),
+			new MockTFile('last.md', new Date(2026, 2, 8, 23, 59, 59, 999).getTime(), 0),
+			new MockTFile('after.md', new Date(2026, 2, 9).getTime(), 0),
+		];
+		(app.vault.getMarkdownFiles as jest.Mock).mockReturnValue(files);
+
+		const preview = await noteFilterService.getNotesMetadata(range);
+		expect(preview.files.map(file => file.path)).toEqual(['first.md', 'last.md']);
+		for (const result of [await noteFilterService.filterNotesByDateRange(range),
+			await noteFilterService.filterNotes(range)]) {
+			expect(result.notes.map(note => note.file.path).sort()).toEqual(['first.md', 'last.md']);
+			expect(result.filterMeta.dateRange?.start).toEqual(new Date(2026, 2, 8));
+		}
+	});
+
 	describe('filterNotesByDateRange', () => {
 		it('should filter notes within date range by creation date', async () => {
 			const today = new Date();
@@ -66,8 +85,8 @@ describe('NoteFilterService Tests', () => {
 			yesterday.setDate(today.getDate() - 1);
 
 			const dateRange: DateRange = {
-				startDate: yesterday.toISOString().split('T')[0],
-				endDate: today.toISOString().split('T')[0],
+				startDate: yesterday.toLocaleDateString('sv-SE'),
+				endDate: today.toLocaleDateString('sv-SE'),
 				dateSource: 'created'
 			};
 
@@ -85,8 +104,8 @@ describe('NoteFilterService Tests', () => {
 			oneWeekAgo.setDate(today.getDate() - 7);
 
 			const dateRange: DateRange = {
-				startDate: oneWeekAgo.toISOString().split('T')[0],
-				endDate: today.toISOString().split('T')[0],
+				startDate: oneWeekAgo.toLocaleDateString('sv-SE'),
+				endDate: today.toLocaleDateString('sv-SE'),
 				dateSource: 'modified'
 			};
 
@@ -104,8 +123,8 @@ describe('NoteFilterService Tests', () => {
 			futureDateEnd.setDate(futureDateEnd.getDate() + 20);
 
 			const dateRange: DateRange = {
-				startDate: futureDate.toISOString().split('T')[0],
-				endDate: futureDateEnd.toISOString().split('T')[0]
+				startDate: futureDate.toLocaleDateString('sv-SE'),
+				endDate: futureDateEnd.toLocaleDateString('sv-SE')
 			};
 
 			const result: NoteFilterResult = await noteFilterService.filterNotesByDateRange(dateRange);
@@ -117,8 +136,8 @@ describe('NoteFilterService Tests', () => {
 		it('should include note content in filtered results', async () => {
 			const today = new Date();
 			const dateRange: DateRange = {
-				startDate: today.toISOString().split('T')[0],
-				endDate: today.toISOString().split('T')[0]
+				startDate: today.toLocaleDateString('sv-SE'),
+				endDate: today.toLocaleDateString('sv-SE')
 			};
 
 			const result: NoteFilterResult = await noteFilterService.filterNotesByDateRange(dateRange);
@@ -140,8 +159,8 @@ describe('NoteFilterService Tests', () => {
 
 			const today = new Date();
 			const dateRange: DateRange = {
-				startDate: today.toISOString().split('T')[0],
-				endDate: today.toISOString().split('T')[0],
+				startDate: today.toLocaleDateString('sv-SE'),
+				endDate: today.toLocaleDateString('sv-SE'),
 				dateSource: 'created'
 			};
 
@@ -155,8 +174,8 @@ describe('NoteFilterService Tests', () => {
 		it('should set time boundaries correctly for full day inclusion', async () => {
 			const today = new Date();
 			const dateRange: DateRange = {
-				startDate: today.toISOString().split('T')[0],
-				endDate: today.toISOString().split('T')[0]
+				startDate: today.toLocaleDateString('sv-SE'),
+				endDate: today.toLocaleDateString('sv-SE')
 			};
 
 			// Create a spy to check the internal date range logic
@@ -173,8 +192,8 @@ describe('NoteFilterService Tests', () => {
 		it('should return count and files without reading content', async () => {
 			const today = new Date();
 			const dateRange: DateRange = {
-				startDate: today.toISOString().split('T')[0],
-				endDate: today.toISOString().split('T')[0],
+				startDate: today.toLocaleDateString('sv-SE'),
+				endDate: today.toLocaleDateString('sv-SE'),
 				dateSource: 'created'
 			};
 
@@ -195,8 +214,8 @@ describe('NoteFilterService Tests', () => {
 			futureDateEnd.setDate(futureDateEnd.getDate() + 20);
 
 			const dateRange: DateRange = {
-				startDate: futureDate.toISOString().split('T')[0],
-				endDate: futureDateEnd.toISOString().split('T')[0]
+				startDate: futureDate.toLocaleDateString('sv-SE'),
+				endDate: futureDateEnd.toLocaleDateString('sv-SE')
 			};
 
 			const metadata = await noteFilterService.getNotesMetadata(dateRange);
@@ -268,8 +287,8 @@ describe('NoteFilterService Tests', () => {
 
 			const today = new Date();
 			const dateRange: DateRange = {
-				startDate: today.toISOString().split('T')[0],
-				endDate: today.toISOString().split('T')[0]
+				startDate: today.toLocaleDateString('sv-SE'),
+				endDate: today.toLocaleDateString('sv-SE')
 			};
 
 			const result = await noteFilterService.filterNotesByDateRange(dateRange);
@@ -281,8 +300,8 @@ describe('NoteFilterService Tests', () => {
 		it('should handle single-day date range', async () => {
 			const today = new Date();
 			const dateRange: DateRange = {
-				startDate: today.toISOString().split('T')[0],
-				endDate: today.toISOString().split('T')[0]
+				startDate: today.toLocaleDateString('sv-SE'),
+				endDate: today.toLocaleDateString('sv-SE')
 			};
 
 			const result = await noteFilterService.filterNotesByDateRange(dateRange);
@@ -411,8 +430,8 @@ describe('NoteFilterService Tests', () => {
 
 			const today = new Date();
 			const dateRange: DateRange = {
-				startDate: today.toISOString().split('T')[0],
-				endDate: today.toISOString().split('T')[0],
+				startDate: today.toLocaleDateString('sv-SE'),
+				endDate: today.toLocaleDateString('sv-SE'),
 				dateSource: 'created'
 			};
 
@@ -434,8 +453,8 @@ describe('NoteFilterService Tests', () => {
 
 			const today = new Date();
 			const dateRange: DateRange = {
-				startDate: today.toISOString().split('T')[0],
-				endDate: today.toISOString().split('T')[0],
+				startDate: today.toLocaleDateString('sv-SE'),
+				endDate: today.toLocaleDateString('sv-SE'),
 				dateSource: 'created'
 			};
 
@@ -449,8 +468,8 @@ describe('NoteFilterService Tests', () => {
 		it('should not exclude notes without matching metadata', async () => {
 			const today = new Date();
 			const dateRange: DateRange = {
-				startDate: today.toISOString().split('T')[0],
-				endDate: today.toISOString().split('T')[0],
+				startDate: today.toLocaleDateString('sv-SE'),
+				endDate: today.toLocaleDateString('sv-SE'),
 				dateSource: 'created'
 			};
 
@@ -472,8 +491,8 @@ describe('NoteFilterService Tests', () => {
 
 			const today = new Date();
 			const dateRange: DateRange = {
-				startDate: today.toISOString().split('T')[0],
-				endDate: today.toISOString().split('T')[0],
+				startDate: today.toLocaleDateString('sv-SE'),
+				endDate: today.toLocaleDateString('sv-SE'),
 				dateSource: 'created'
 			};
 
@@ -495,8 +514,8 @@ describe('NoteFilterService Tests', () => {
 
 			const today = new Date();
 			const dateRange: DateRange = {
-				startDate: today.toISOString().split('T')[0],
-				endDate: today.toISOString().split('T')[0],
+				startDate: today.toLocaleDateString('sv-SE'),
+				endDate: today.toLocaleDateString('sv-SE'),
 				dateSource: 'created'
 			};
 
@@ -528,8 +547,8 @@ describe('NoteFilterService Tests', () => {
 		it('should handle empty exclusion list', async () => {
 			const today = new Date();
 			const dateRange: DateRange = {
-				startDate: today.toISOString().split('T')[0],
-				endDate: today.toISOString().split('T')[0],
+				startDate: today.toLocaleDateString('sv-SE'),
+				endDate: today.toLocaleDateString('sv-SE'),
 				dateSource: 'created'
 			};
 
@@ -552,8 +571,8 @@ describe('NoteFilterService Tests', () => {
 
 			const today = new Date();
 			const dateRange: DateRange = {
-				startDate: today.toISOString().split('T')[0],
-				endDate: today.toISOString().split('T')[0],
+				startDate: today.toLocaleDateString('sv-SE'),
+				endDate: today.toLocaleDateString('sv-SE'),
 				dateSource: 'created'
 			};
 
@@ -576,8 +595,8 @@ describe('NoteFilterService Tests', () => {
 
 			const today = new Date();
 			const dateRange: DateRange = {
-				startDate: today.toISOString().split('T')[0],
-				endDate: today.toISOString().split('T')[0],
+				startDate: today.toLocaleDateString('sv-SE'),
+				endDate: today.toLocaleDateString('sv-SE'),
 				dateSource: 'created'
 			};
 
@@ -600,8 +619,8 @@ describe('NoteFilterService Tests', () => {
 
 			const today = new Date();
 			const dateRange: DateRange = {
-				startDate: today.toISOString().split('T')[0],
-				endDate: today.toISOString().split('T')[0],
+				startDate: today.toLocaleDateString('sv-SE'),
+				endDate: today.toLocaleDateString('sv-SE'),
 				dateSource: 'created'
 			};
 

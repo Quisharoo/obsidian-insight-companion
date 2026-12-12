@@ -3,27 +3,27 @@ import { DateRange } from '../../src/insight-companion/date-picker-modal';
 
 // Mock Obsidian App and files
 const mockFiles = [
-	{ path: 'note1.md', stat: { ctime: new Date('2025-01-15').getTime(), mtime: new Date('2025-01-15').getTime() } },
-	{ path: 'note2.md', stat: { ctime: new Date('2025-01-20').getTime(), mtime: new Date('2025-01-20').getTime() } },
-	{ path: 'folder1/note3.md', stat: { ctime: new Date('2025-01-25').getTime(), mtime: new Date('2025-01-25').getTime() } },
-	{ path: 'folder1/note4.md', stat: { ctime: new Date('2025-01-30').getTime(), mtime: new Date('2025-01-30').getTime() } },
-	{ path: 'folder2/note5.md', stat: { ctime: new Date('2025-02-01').getTime(), mtime: new Date('2025-02-01').getTime() } },
-	{ path: 'folder2/note6.md', stat: { ctime: new Date('2025-02-05').getTime(), mtime: new Date('2025-02-05').getTime() } }
+	{ path: 'note1.md', stat: { ctime: new Date('2025-01-15T00:00:00').getTime(), mtime: new Date('2025-01-15T00:00:00').getTime() } },
+	{ path: 'note2.md', stat: { ctime: new Date('2025-01-20T00:00:00').getTime(), mtime: new Date('2025-01-20T00:00:00').getTime() } },
+	{ path: 'folder1/note3.md', stat: { ctime: new Date('2025-01-25T00:00:00').getTime(), mtime: new Date('2025-01-25T00:00:00').getTime() } },
+	{ path: 'folder1/note4.md', stat: { ctime: new Date('2025-01-30T00:00:00').getTime(), mtime: new Date('2025-01-30T00:00:00').getTime() } },
+	{ path: 'folder2/note5.md', stat: { ctime: new Date('2025-02-01T00:00:00').getTime(), mtime: new Date('2025-02-01T00:00:00').getTime() } },
+	{ path: 'folder2/note6.md', stat: { ctime: new Date('2025-02-05T00:00:00').getTime(), mtime: new Date('2025-02-05T00:00:00').getTime() } }
 ];
 
 const mockFolders = [
 	{ 
 		path: 'folder1', 
 		children: [
-			{ path: 'folder1/note3.md', stat: { ctime: new Date('2025-01-25').getTime(), mtime: new Date('2025-01-25').getTime() } },
-			{ path: 'folder1/note4.md', stat: { ctime: new Date('2025-01-30').getTime(), mtime: new Date('2025-01-30').getTime() } }
+			{ path: 'folder1/note3.md', stat: { ctime: new Date('2025-01-25T00:00:00').getTime(), mtime: new Date('2025-01-25T00:00:00').getTime() } },
+			{ path: 'folder1/note4.md', stat: { ctime: new Date('2025-01-30T00:00:00').getTime(), mtime: new Date('2025-01-30T00:00:00').getTime() } }
 		]
 	},
 	{ 
 		path: 'folder2', 
 		children: [
-			{ path: 'folder2/note5.md', stat: { ctime: new Date('2025-02-01').getTime(), mtime: new Date('2025-02-01').getTime() } },
-			{ path: 'folder2/note6.md', stat: { ctime: new Date('2025-02-05').getTime(), mtime: new Date('2025-02-05').getTime() } }
+			{ path: 'folder2/note5.md', stat: { ctime: new Date('2025-02-01T00:00:00').getTime(), mtime: new Date('2025-02-01T00:00:00').getTime() } },
+			{ path: 'folder2/note6.md', stat: { ctime: new Date('2025-02-05T00:00:00').getTime(), mtime: new Date('2025-02-05T00:00:00').getTime() } }
 		]
 	}
 ];

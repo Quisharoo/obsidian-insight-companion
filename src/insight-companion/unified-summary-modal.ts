@@ -1,3 +1,4 @@
+import { localDay } from './local-days';
 import { App, Modal, Setting, TFolder } from 'obsidian';
 import { DateRange } from './date-picker-modal';
 
@@ -756,9 +757,7 @@ export class UnifiedSummaryModal extends Modal {
 		this.close();
 	}
 
-	private formatDate(date: Date): string {
-		return date.toISOString().split('T')[0];
-	}
+	private formatDate = localDay;
 
 	onClose() {
 		const { contentEl } = this;

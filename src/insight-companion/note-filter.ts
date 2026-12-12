@@ -1,3 +1,4 @@
+import { localBounds } from './local-days';
 import { App, TFile, TFolder } from 'obsidian';
 import { DateRange } from './date-picker-modal';
 
@@ -37,12 +38,7 @@ export class NoteFilterService {
 	 * Retrieves all markdown notes from the vault and filters them by the given date range
 	 */
 	async filterNotesByDateRange(dateRange: DateRange, excludedMetadata: string[] = []): Promise<NoteFilterResult> {
-		const startDate = new Date(dateRange.startDate);
-		const endDate = new Date(dateRange.endDate);
-		
-		// Set time boundaries to include entire days
-		startDate.setHours(0, 0, 0, 0);
-		endDate.setHours(23, 59, 59, 999);
+		const { start: startDate, end: endDate } = localBounds(dateRange);
 
 		const allFiles = this.app.vault.getMarkdownFiles();
 		const filteredNotes: FilteredNote[] = [];
@@ -216,11 +212,7 @@ export class NoteFilterService {
 	 * Gets metadata about notes without reading their content (for quick previews)
 	 */
 	async getNotesMetadata(dateRange: DateRange): Promise<{ count: number; files: TFile[] }> {
-		const startDate = new Date(dateRange.startDate);
-		const endDate = new Date(dateRange.endDate);
-		
-		startDate.setHours(0, 0, 0, 0);
-		endDate.setHours(23, 59, 59, 999);
+		const { start: startDate, end: endDate } = localBounds(dateRange);
 
 		const allFiles = this.app.vault.getMarkdownFiles();
 		const filteredFiles = allFiles.filter(file => 
@@ -275,16 +267,10 @@ export class NoteFilterService {
 		}
 
 		// Step 2: Apply date filter if provided
-		if (dateRange) {
-			const startDate = new Date(dateRange.startDate);
-			const endDate = new Date(dateRange.endDate);
-			
-			// Set time boundaries to include entire days
-			startDate.setHours(0, 0, 0, 0);
-			endDate.setHours(23, 59, 59, 999);
-
+		const bounds = dateRange && localBounds(dateRange);
+		if (bounds) {
 			candidateFiles = candidateFiles.filter(file => 
-				this.isNoteInDateRange(file, startDate, endDate, dateRange.dateSource || 'created')
+				this.isNoteInDateRange(file, bounds.start, bounds.end, dateRange?.dateSource || 'created')
 			);
 		}
 
@@ -321,13 +307,7 @@ export class NoteFilterService {
 			filterMeta.folderPath = folderPath;
 		}
 
-		if (dateRange) {
-			const startDate = new Date(dateRange.startDate);
-			const endDate = new Date(dateRange.endDate);
-			startDate.setHours(0, 0, 0, 0);
-			endDate.setHours(23, 59, 59, 999);
-			filterMeta.dateRange = { start: startDate, end: endDate };
-		}
+		if (bounds) filterMeta.dateRange = bounds;
 
 		// Step 5: Determine mode and build result
 		let mode: 'date' | 'folder' | 'unified';

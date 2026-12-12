@@ -43,8 +43,8 @@ describe('Date Picker Modal Tests', () => {
       const startDate = (modal as any).startDate;
       const endDate = (modal as any).endDate;
 
-      expect(endDate).toBe(today.toISOString().split('T')[0]);
-      expect(startDate).toBe(thirtyDaysAgo.toISOString().split('T')[0]);
+      expect(endDate).toBe(today.toLocaleDateString('sv-SE'));
+      expect(startDate).toBe(thirtyDaysAgo.toLocaleDateString('sv-SE'));
     });
 
     it('should use provided default date range', () => {
@@ -134,14 +134,14 @@ describe('Date Picker Modal Tests', () => {
       sevenDaysAgo.setDate(today.getDate() - 7);
 
       // Simulate preset button logic
-      (modal as any).startDate = sevenDaysAgo.toISOString().split('T')[0];
-      (modal as any).endDate = today.toISOString().split('T')[0];
+      (modal as any).startDate = sevenDaysAgo.toLocaleDateString('sv-SE');
+      (modal as any).endDate = today.toLocaleDateString('sv-SE');
 
       startInput.value = (modal as any).startDate;
       endInput.value = (modal as any).endDate;
 
-      expect(startInput.value).toBe(sevenDaysAgo.toISOString().split('T')[0]);
-      expect(endInput.value).toBe(today.toISOString().split('T')[0]);
+      expect(startInput.value).toBe(sevenDaysAgo.toLocaleDateString('sv-SE'));
+      expect(endInput.value).toBe(today.toLocaleDateString('sv-SE'));
     });
 
     it('should handle "This month" preset correctly', () => {
@@ -149,11 +149,11 @@ describe('Date Picker Modal Tests', () => {
       const startOfMonth = new Date(today.getFullYear(), today.getMonth(), 1);
 
       // Simulate "This month" preset logic
-      (modal as any).startDate = startOfMonth.toISOString().split('T')[0];
-      (modal as any).endDate = today.toISOString().split('T')[0];
+      (modal as any).startDate = startOfMonth.toLocaleDateString('sv-SE');
+      (modal as any).endDate = today.toLocaleDateString('sv-SE');
 
-      expect((modal as any).startDate).toBe(startOfMonth.toISOString().split('T')[0]);
-      expect((modal as any).endDate).toBe(today.toISOString().split('T')[0]);
+      expect((modal as any).startDate).toBe(startOfMonth.toLocaleDateString('sv-SE'));
+      expect((modal as any).endDate).toBe(today.toLocaleDateString('sv-SE'));
     });
   });
 
@@ -238,8 +238,8 @@ describe('Date Picker Modal Tests', () => {
       const thirtyDaysAgo = new Date();
       thirtyDaysAgo.setDate(today.getDate() - 30);
 
-      expect((modal as any).endDate).toBe(today.toISOString().split('T')[0]);
-      expect((modal as any).startDate).toBe(thirtyDaysAgo.toISOString().split('T')[0]);
+      expect((modal as any).endDate).toBe(today.toLocaleDateString('sv-SE'));
+      expect((modal as any).startDate).toBe(thirtyDaysAgo.toLocaleDateString('sv-SE'));
     });
   });
 
@@ -306,16 +306,16 @@ describe('Date Picker Modal Tests', () => {
     });
 
     it('should format dates correctly', () => {
-      const testDate = new Date('2023-06-15T10:30:00Z');
+      const testDate = new Date(2023, 5, 15, 23, 59);
       const formatted = (modal as any).formatDate(testDate);
       expect(formatted).toBe('2023-06-15');
     });
 
     it('should handle different date inputs', () => {
       const testDates = [
-        new Date('2023-01-01'),
-        new Date('2023-12-31'),
-        new Date('2024-02-29'), // Leap year
+        new Date(2023, 0, 1),
+        new Date(2023, 11, 31),
+        new Date(2024, 1, 29), // Leap year
       ];
 
       const expectedFormats = [

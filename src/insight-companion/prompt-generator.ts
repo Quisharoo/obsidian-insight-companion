@@ -1,3 +1,4 @@
+import { localDay } from './local-days';
 import { FilteredNote, NoteFilterResult } from './note-filter';
 import { DateRange } from './date-picker-modal';
 
@@ -156,8 +157,8 @@ Use [[Note Title]] to reference any specific notes.
 			content += `NOTE ${index + 1}: ${noteTitle}\n`;
 			
 			if (config.includeMetadata) {
-				content += `Created: ${new Date(note.createdTime).toISOString().split('T')[0]}\n`;
-				content += `Modified: ${new Date(note.modifiedTime).toISOString().split('T')[0]}\n`;
+				content += `Created: ${localDay(new Date(note.createdTime))}\n`;
+				content += `Modified: ${localDay(new Date(note.modifiedTime))}\n`;
 			}
 			
 			content += `\nContent:\n${noteContent}\n\n`;

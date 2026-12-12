@@ -1,3 +1,4 @@
+import { localDay } from './local-days';
 import { App, Modal, Setting } from 'obsidian';
 
 export interface DateRange {
@@ -190,9 +191,7 @@ export class DatePickerModal extends Modal {
 		this.errorEl.style.display = 'none';
 	}
 
-	private formatDate(date: Date): string {
-		return date.toISOString().split('T')[0];
-	}
+	private formatDate = localDay;
 
 	onClose() {
 		const { contentEl } = this;
